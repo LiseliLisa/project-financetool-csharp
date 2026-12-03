@@ -7,7 +7,7 @@
         x:Class="Financetool.Desktop.Views.MainWindow"
         x:DataType="vm:MainViewModel"
         Icon="/Assets/avalonia-logo.ico"
-        Title="Financetool.Desktop">
+        Title="Financetool">
 
     <Design.DataContext>
         <!-- This only sets the DataContext for the previewer in an IDE,
@@ -17,6 +17,8 @@
 
     <TextBox Text="{Binding Greeting}"
              HorizontalAlignment="Center"
-             VerticalAlignment="Center" />
+             VerticalAlignment="Center"
+             BorderThickness="0"
+             />
 
 </Window>
