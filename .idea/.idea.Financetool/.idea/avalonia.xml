@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AvaloniaProject">
+    <option name="projectPerEditor">
+      <map>
+        <entry key="Financetool.Desktop/App.axaml" value="Financetool.Desktop/Financetool.Desktop.csproj" />
+        <entry key="Financetool.Desktop/Views/Login.axaml" value="Financetool.Desktop/Financetool.Desktop.csproj" />
+        <entry key="Financetool.Desktop/Views/LoginWindow.axaml" value="Financetool.Desktop/Financetool.Desktop.csproj" />
+        <entry key="Financetool.Desktop/Views/MainWindow.axaml" value="Financetool.Desktop/Financetool.Desktop.csproj" />
+      </map>
+    </option>
+  </component>
+</project>
