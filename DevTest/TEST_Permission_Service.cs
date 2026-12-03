@@ -15,10 +15,7 @@ public sealed class TEST_Permission_Service
         User user = new User();
         user.Role = Role.Viewer;
         
-        Assert.IsFalse(
-            PermissionService.Can(user, Permission.Admin, Resource.User),
-            "test"
-            );
+        Assert.IsFalse(PermissionService.Can(user, Permission.Admin, Resource.User));
     }
     [TestMethod]
     public void Test_Can_True()
@@ -26,9 +23,6 @@ public sealed class TEST_Permission_Service
         User user = new User();
         user.Role = Role.Admin;
         
-        Assert.IsTrue(
-            PermissionService.Can(user, Permission.Admin, Resource.User),
-            "test"
-            );
+        Assert.IsTrue(PermissionService.Can(user, Permission.Manage, Resource.BankAccount));
     }
 }

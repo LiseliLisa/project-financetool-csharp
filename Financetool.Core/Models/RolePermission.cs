@@ -17,7 +17,7 @@ public class RolePermission
         [Role.Member] = new()
         {
             [Resource.BankAccount] = Permission.Read,
-            [Resource.Budget] = Permission.Read | Permission.Read,
+            [Resource.Budget] = Permission.Read,
             [Resource.Transaction] = Permission.Read | Permission.Write,
             [Resource.User] = Permission.Read,
             [Resource.System] = Permission.None,
@@ -30,7 +30,7 @@ public class RolePermission
             [Resource.User] = Permission.Read,
             [Resource.System] = Permission.None,
         },
-        [Role.Manger] = new()
+        [Role.Manager] = new()
         {
             [Resource.BankAccount] = Permission.Read | Permission.Write | Permission.Manage,
             [Resource.Budget] = Permission.Read | Permission.Write | Permission.Manage,

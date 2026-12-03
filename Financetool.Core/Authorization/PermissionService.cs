@@ -1,7 +1,7 @@
 namespace Financetool.Core.Authorization;
 using Models;
 
-public class PermissionService
+public static class PermissionService
 {
     public static bool Can(User user, Permission permission, Resource resource)
     {
@@ -9,6 +9,7 @@ public class PermissionService
         
         RolePermission.RoleMapping[user.Role].TryGetValue(resource, out var rolePermission);
         if (rolePermission.HasFlag(permission)) return true;
+        
         
         return false;
     }

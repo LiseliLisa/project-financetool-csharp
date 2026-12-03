@@ -13,19 +13,37 @@ public class User
     }
     public string UserName 
     { 
-        get => _username; 
-        set; 
+        get => _username;
+        set
+        {
+            if (value.GetType() == typeof(string) && value.Length <= 20 && value.Length >= 2)
+            {
+                _username = value;
+            }
+        }
     }
 
     public UserStatus Status
     {
-        get => _status; 
-        set;
+        get => _status;
+        set
+        {
+            if (value.GetType() == typeof(UserStatus))
+            {
+                _status = value;
+            }
+        }
     }
 
     public Role Role
     {
         get => _role; 
-        set;
+        set
+        {
+            if (value.GetType() == typeof(Role))
+            {
+                _role = value;
+            }
+        }
     }
 }
