@@ -16,9 +16,20 @@ public class User
         get => _username;
         set
         {
-            if (value.GetType() == typeof(string) && value.Length <= 20 && value.Length >= 2)
+            if (value.GetType() == typeof(string))
             {
-                _username = value;
+                if (value.Length >= 2 && value.Length <= 20)
+                {
+                    _username = value;
+                }
+                else
+                {
+                    throw new ArgumentException($"Username {value} is not valid.");
+                }
+            }
+            else
+            {
+                throw new ArgumentException($"Username type {value.GetType()} is not supported.");
             }
         }
     }
@@ -32,6 +43,10 @@ public class User
             {
                 _status = value;
             }
+            else
+            {
+                throw new ArgumentException($"Status type {value.GetType()} is not supported.");
+            }
         }
     }
 
@@ -43,6 +58,10 @@ public class User
             if (value.GetType() == typeof(Role))
             {
                 _role = value;
+            }
+            else
+            {
+                throw new ArgumentException($"Role type {value.GetType()} is not supported.");
             }
         }
     }
