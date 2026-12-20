@@ -3,9 +3,9 @@ using System.Security.Authentication;
 namespace Financetool.Core.Authorization;
 using Models;
 
-public class LoginService
+public static class LoginService
 {
-    public bool Can(User user)
+    public static bool Can(User user)
     {
         if (user == null) throw new ArgumentNullException(nameof(user));
         switch (user.Status)
