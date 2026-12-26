@@ -16,15 +16,9 @@ public static class LoginService
                 throw new AuthenticationException("User is deleted");
             case UserStatus.Inactive:
                 throw new AuthenticationException("User is inactive");
-            case UserStatus.Active:
-                break;
-            default:
-                throw new AuthenticationException("User status couldn't be verified");
+            case UserStatus.Active: break;
         }
         
-        
-        
-        
-        return false;
+        return user.Status == UserStatus.Active;
     }
 }
