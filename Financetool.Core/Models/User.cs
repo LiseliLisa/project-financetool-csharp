@@ -140,7 +140,7 @@ public class User
         data = new SHA256Managed().ComputeHash(data);
         String hash = Encoding.ASCII.GetString(data);
         
-        //To-Do: Get Password from Database
+        
         
         return hash == _password;
     }
