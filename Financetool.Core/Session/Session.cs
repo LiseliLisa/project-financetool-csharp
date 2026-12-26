@@ -4,11 +4,17 @@ namespace Financetool.Core.Session;
 
 public static class Session
 {
-    private static bool _isInitialized = false;
-    private static User _currentUser;
+    private static bool _isInitialized;
+    private static User _currentUser = null;
     public static User CurrentUser
     {
         get => _currentUser;
+        private set;
+    }
+
+    public static bool IsInitialized
+    {
+        get => _isInitialized;
         private set;
     }
     
