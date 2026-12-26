@@ -1,4 +1,5 @@
 ﻿using System.Runtime.CompilerServices;
+using System.Security.Authentication;
 using Financetool.Core.Models;
 
 namespace DevTest;
@@ -10,33 +11,44 @@ using Financetool.Core.Models;
 public sealed class TEST_LoginService
 {
     [TestMethod]
-    public void Test_No_Permission()
+    public void Test_User_Null()
     {
-        User user = new User();
-        user.Role = Role.Viewer;
-        
-        Assert.IsFalse(PermissionService.Can(user, Permission.Admin, Resource.User));
-    }
-    [TestMethod]
-    public void Test_Permission_Granted()
-    {
-        User user = new User();
-        user.Role = Role.Admin;
-        
-        Assert.IsTrue(PermissionService.Can(user, Permission.Manage, Resource.BankAccount));
-    }
-
-    [TestMethod]
-    public void Test_Permission_None()
-    {
-        User user = new User();
-        user.Role = Role.Member;
-        Assert.IsTrue(PermissionService.Can(user, Permission.None, Resource.BankAccount));
+        Assert.Throws<ArgumentNullException>(() => LoginService.Can(null));
     }
     
     [TestMethod]
-    public void Test_User_Null()
+    public void Test_User_Active()
     {
-        Assert.Throws<NullReferenceException>(() => PermissionService.Can(null, Permission.Admin, Resource.User));
+        User user = new User();
+        user.Status = UserStatus.Active;
+        
+        Assert.IsTrue(LoginService.Can(user));
+    }
+
+    [TestMethod]
+    public void Test_User_Inactive()
+    {
+        User user = new User();
+        user.Status = UserStatus.Inactive;
+        
+        Assert.Throws<AuthenticationException>(() => LoginService.Can(user));
+    }
+    
+    [TestMethod]
+    public void Test_User_Blocked()
+    {
+        User user = new User();
+        user.Status = UserStatus.Blocked;
+        
+        Assert.Throws<AuthenticationException>(() => LoginService.Can(user));
+    }
+    
+    [TestMethod]
+    public void Test_User_Deleted()
+    {
+        User user = new User();
+        user.Status = UserStatus.Deleted;
+        
+        Assert.Throws<AuthenticationException>(() => LoginService.Can(user));
     }
 }
