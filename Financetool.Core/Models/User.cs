@@ -2,8 +2,7 @@ using System.ComponentModel;
 using System.Data.Common;
 using System.Text.RegularExpressions;
 using Financetool.Desktop.Views;
-using System.Security.Cryptography;
-using System.Text;
+using Microsoft.AspNetCore.Identity;
 
 namespace Financetool.Core.Models;
 
@@ -16,7 +15,8 @@ public class User
     private string _username;
     private string _name;
     private string _surname;
-    private string _password;
+    private string _passwordHash = string.Empty;
+    private static readonly PasswordHasher<User> _passwordHasher = new();
     private UserStatus _status;
     private Role _role;
     
@@ -134,30 +134,32 @@ public class User
         private set;
     }
     
+    private void SetPassword(string password)
+    {
+        if (!Regex.IsMatch(password, _regex_password)) throw new ArgumentException("Password is not valid.");
+        _passwordHash = _passwordHasher.HashPassword(this, password);
+    }
+
     public bool CheckPassword(string password)
     {
-        byte[] data = Encoding.ASCII.GetBytes(password);
-        data = new SHA256Managed().ComputeHash(data);
-        String hash = Encoding.ASCII.GetString(data);
-        
-        
-        
-        return hash == _password;
+        if (string.IsNullOrEmpty(_passwordHash)) return false;
+
+        var result = _passwordHasher.VerifyHashedPassword(this, _passwordHash, password);
+        return result != PasswordVerificationResult.Failed;
     }
-    
+
     public void ChangePassword(string oldpassword, string newpassword, string confirmpassword)
     {
-        if (_userId != Session.CurrentUser.UserId)
+        User currentUser = Session.CurrentUser;
+        if (currentUser != null && (ReferenceEquals(this, currentUser) || (_userId != 0 && _userId == currentUser.UserId)))
         {
             if (newpassword != confirmpassword) throw new ArgumentException("The new password and the confirmation do not match.");
+            if (!CheckPassword(oldpassword)) throw new ArgumentException("The old password is incorrect.");
             if (oldpassword == newpassword) throw new ArgumentException("The old password and the new password must not be the same.");
-            if (!Regex.IsMatch(newpassword, _regex_password)) throw new ArgumentException("Password is not valid.");
-            
-            byte[] data = Encoding.ASCII.GetBytes(newpassword);
-            data = new SHA256Managed().ComputeHash(data);
-            String hash = Encoding.ASCII.GetString(data);
-            _password = hash;
-            Save(); 
+
+            SetPassword(newpassword);
+            _needsNewPassword = false;
+            Save();
         }
         else
         {
@@ -167,14 +169,19 @@ public class User
 
     public void ResetPassword(string password)
     {
-        if (PermissionService.Can(Session.CurrentUser, Permission.Manage, Resource.User))
+        User currentUser = Session.CurrentUser;
+        if (currentUser != null && PermissionService.Can(currentUser, Permission.Manage, Resource.User))
         {
-            _password = password;
+            SetPassword(password);
             _needsNewPassword = true;
             Save();
         }
+        else
+        {
+            throw new UnauthorizedAccessException("You do not have permission to reset this password!");
+        }
     }
-    
+
     public void Activate()
     {
         if (PermissionService.Can(Session.CurrentUser, Permission.Manage, Resource.User))

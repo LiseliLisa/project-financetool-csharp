@@ -3,3 +3,7 @@ obj/
 /packages/
 riderModule.iml
 /_ReSharper.Caches/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite-journal
