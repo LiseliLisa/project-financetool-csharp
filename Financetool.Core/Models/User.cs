@@ -99,7 +99,7 @@ public class User
     public UserStatus Status
     {
         get => _status;
-        set
+        private set
         {
             if (value.GetType() == typeof(UserStatus))
             {
@@ -115,7 +115,7 @@ public class User
     public Role Role
     {
         get => _role; 
-        set
+        private set
         {
             if (value.GetType() == typeof(Role))
             {
@@ -182,6 +182,30 @@ public class User
         }
     }
 
+    public void Create(
+        string username,
+        string password,
+        string confirmpassword, 
+        UserStatus status,
+        Role role
+    )
+    {
+        User currentUser = Session.CurrentUser;
+        if (currentUser != null && PermissionService.Can(currentUser, Permission.Admin, Resource.User))
+        {
+            if (password != confirmpassword) throw new ArgumentException("The password and the confirmation do not match.");
+            UserName =  username;
+            SetPassword(password);
+            _status = status;
+            _role = role;
+            
+        }
+        else
+        {
+            throw new UnauthorizedAccessException("You do not have permission to create a user!");
+        }
+    }
+    
     public void Activate()
     {
         if (PermissionService.Can(Session.CurrentUser, Permission.Manage, Resource.User))
