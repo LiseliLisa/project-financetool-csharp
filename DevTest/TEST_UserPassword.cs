@@ -17,7 +17,14 @@ public sealed class TEST_UserPassword
     public void Test_Reset_And_Change_Password()
     {
         User user = new User();
-        Session.StartSession(new User { Role = Role.Admin });
+        user.Create( 
+            "Admin", 
+            "Admin123!",
+            "Admin123!",
+            UserStatus.Active,
+            Role.Admin
+        );
+        Session.StartSession(user);
         user.ResetPassword("Temporary1!");
         Assert.IsTrue(user.NeedsNewPassword);
         Assert.IsTrue(user.CheckPassword("Temporary1!"));
@@ -35,9 +42,16 @@ public sealed class TEST_UserPassword
     public void Test_Unauthorized_Password_Changes()
     {
         User user = new User();
+        user.Create( 
+            "Admin", 
+            "Admin123!",
+            "Admin123!",
+            UserStatus.Active,
+            Role.Viewer
+        );
         Session.EndSession();
         Assert.Throws<UnauthorizedAccessException>(() => user.ResetPassword("Temporary1!"));
-        Session.StartSession(new User { Role = Role.Viewer });
+        Session.StartSession(user);
         Assert.Throws<UnauthorizedAccessException>(() => user.ResetPassword("Temporary1!"));
         Assert.Throws<UnauthorizedAccessException>(() => user.ChangePassword("Temporary1!", "Changed2!", "Changed2!"));
     }

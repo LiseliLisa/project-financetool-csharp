@@ -20,7 +20,13 @@ public sealed class TEST_LoginService
     public void Test_User_Active()
     {
         User user = new User();
-        user.Status = UserStatus.Active;
+        user.Create( 
+            "Admin", 
+            "Admin123!",
+            "Admin123!",
+            UserStatus.Active,
+            Role.Admin
+            );
         
         Assert.IsTrue(LoginService.Can(user));
     }
@@ -29,7 +35,13 @@ public sealed class TEST_LoginService
     public void Test_User_Inactive()
     {
         User user = new User();
-        user.Status = UserStatus.Inactive;
+        user.Create( 
+            "Admin", 
+            "Admin123!",
+            "Admin123!",
+            UserStatus.Inactive,
+            Role.Admin
+        );
         
         Assert.Throws<AuthenticationException>(() => LoginService.Can(user));
     }
@@ -38,7 +50,13 @@ public sealed class TEST_LoginService
     public void Test_User_Blocked()
     {
         User user = new User();
-        user.Status = UserStatus.Blocked;
+        user.Create( 
+            "Admin", 
+            "Admin123!",
+            "Admin123!",
+            UserStatus.Blocked,
+            Role.Admin
+        );
         
         Assert.Throws<AuthenticationException>(() => LoginService.Can(user));
     }
@@ -47,7 +65,13 @@ public sealed class TEST_LoginService
     public void Test_User_Deleted()
     {
         User user = new User();
-        user.Status = UserStatus.Deleted;
+        user.Create( 
+            "Admin", 
+            "Admin123!",
+            "Admin123!",
+            UserStatus.Deleted,
+            Role.Admin
+        );
         
         Assert.Throws<AuthenticationException>(() => LoginService.Can(user));
     }

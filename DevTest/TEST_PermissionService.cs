@@ -13,7 +13,13 @@ public sealed class TEST_PermissionService
     public void Test_No_Permission()
     {
         User user = new User();
-        user.Role = Role.Viewer;
+        user.Create( 
+            "Admin", 
+            "Admin123!",
+            "Admin123!",
+            UserStatus.Active,
+            Role.Viewer
+        );
         
         Assert.IsFalse(PermissionService.Can(user, Permission.Admin, Resource.User));
     }
@@ -21,7 +27,13 @@ public sealed class TEST_PermissionService
     public void Test_Permission_Granted()
     {
         User user = new User();
-        user.Role = Role.Admin;
+        user.Create( 
+            "Admin", 
+            "Admin123!",
+            "Admin123!",
+            UserStatus.Active,
+            Role.Admin
+        );
         
         Assert.IsTrue(PermissionService.Can(user, Permission.Manage, Resource.BankAccount));
     }
@@ -30,7 +42,13 @@ public sealed class TEST_PermissionService
     public void Test_Permission_None()
     {
         User user = new User();
-        user.Role = Role.Member;
+        user.Create( 
+            "Admin", 
+            "Admin123!",
+            "Admin123!",
+            UserStatus.Active,
+            Role.Member
+        );
         Assert.IsTrue(PermissionService.Can(user, Permission.None, Resource.BankAccount));
     }
     
